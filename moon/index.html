@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Phases Selector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        select {
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        img {
+            max-width: 300px;
+            max-height: 300px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Moon Phases</h1>
+        <select id="moonPhaseSelect">
+            <option value="">Select a Moon Phase</option>
+            <option value="new-moon">New Moon</option>
+            <option value="crescent">Crescent</option>
+            <option value="first-quarter">First Quarter</option>
+            <option value="gibbous">Gibbous</option>
+            <option value="full-moon">Full Moon</option>
+            <option value="last-quarter">Last Quarter</option>
+        </select>
+        <br>
+        <img id="moonImage" src="" alt="Select a moon phase to see the image" style="display: none;">
+    </div>
+
+    <script>
+        const select = document.getElementById('moonPhaseSelect');
+        const image = document.getElementById('moonImage');
+
+        // Object with moon phase images using local image files
+        const moonImages = {
+            'new-moon': 'newmoon.webp',
+            'crescent': 'waxing-crescent-moon.jpg',
+            'first-quarter': 'firstquarter.jpeg',
+            'gibbous': 'gibbous-moon.jpg',
+            'full-moon': 'fullmoon.jpg',
+            'last-quarter': 'last quarter.jpeg'
+        };
+
+        select.addEventListener('change', function() {
+            const selectedValue = this.value;
+            if (selectedValue && moonImages[selectedValue]) {
+                image.src = moonImages[selectedValue];
+                image.alt = selectedValue.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                image.style.display = 'block';
+
+                // Add background effect and sound for full moon
+                if (selectedValue === 'full-moon') {
+                    document.body.style.backgroundColor = '#000033'; // Dark blue for night sky effect
+                    document.body.style.transition = 'background-color 1s ease';
+
+                    // Play sound for full moon
+                    if (!window.fullMoonAudio) {
+                        window.fullMoonAudio = new Audio('WhatsApp Video 2025-09-06 at 12.30.26 PM.mp3');
+                    }
+                    window.fullMoonAudio.play();
+                } else {
+                    document.body.style.backgroundColor = '#f0f0f0'; // Reset to original
+                    if (window.fullMoonAudio) {
+                        window.fullMoonAudio.pause();
+                        window.fullMoonAudio.currentTime = 0;
+                    }
+                }
+            } else {
+                image.style.display = 'none';
+                document.body.style.backgroundColor = '#f0f0f0'; // Reset
+                if (window.fullMoonAudio) {
+                    window.fullMoonAudio.pause();
+                    window.fullMoonAudio.currentTime = 0;
+                }
+            }
+        });
+
+        // Trigger change event on page load to reset image and background
+        window.addEventListener('DOMContentLoaded', () => {
+            select.value = '';
+            select.dispatchEvent(new Event('change'));
+        });
+    </script>
+</body>
+</html>
